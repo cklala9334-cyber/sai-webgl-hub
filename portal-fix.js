@@ -70,18 +70,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(counsel);
   const activities = document.createElement('section');
   activities.className = 'ieum-activities';
-  activities.innerHTML = '<h2>이음과 함께</h2><p>지금 하고 싶은 활동을 골라보세요.</p><div><button data-activity="walk">이음이와 산책하기</button><button data-activity="run">이음이와 달리기</button><button data-activity="sit">이음이와 앉아 듣기</button><button data-activity="card">마음 카드 남기기</button></div><div class="activity-status" aria-live="polite"></div>';
+  activities.innerHTML = '<h2>이음과 함께</h2><p>지금 하고 싶은 활동을 골라보세요.</p><div><button data-activity="walk">이음이와 산책하기</button><button data-activity="run">이음이와 달리기</button><button data-activity="sit">이음이와 앉아 듣기</button><button data-activity="card">마음 카드 남기기</button><button data-activity="meal">오늘의 작은 식사</button></div><div class="activity-status" aria-live="polite"></div>';
   document.body.appendChild(activities);
   const activityStatus = activities.querySelector('.activity-status');
   const activityMessages = {
     walk: '천천히 걸으며 주변의 빛을 함께 바라보고 있어요.',
     run: '가볍게 달려볼까요? 오늘의 답답함을 바람에 맡겨보세요.',
     sit: '잠시 앉아 이음의 이야기를 들어보세요. 아무 말 없이 있어도 괜찮아요.',
-    card: '오늘의 마음을 한 줄로 남겨보세요. 마음 카드가 조용히 머물 거예요.'
+    card: '오늘의 마음을 한 줄로 남겨보세요. 마음 카드가 조용히 머물 거예요.',
+    meal: '지금 기분에 어울리는 작은 식사를 골라볼까요?'
   };
   activities.querySelectorAll('button').forEach((button) => button.onclick = () => {
     activityStatus.textContent = activityMessages[button.dataset.activity];
     document.querySelector('#status').textContent = `● ${button.textContent}`;
+    if (button.dataset.activity === 'meal') {
+      const mood = window.prompt('지금 기분을 한 단어로 적어주세요. 예: 지침, 외로움, 답답함, 기쁨');
+      if (!mood) return;
+      const menu = /외롭|쓸쓸|지침|피곤/.test(mood) ? '따뜻한 계란죽이나 유부우동' : /답답|불안|걱정/.test(mood) ? '상큼한 과일 요거트와 따뜻한 차' : /기쁨|신남|축하/.test(mood) ? '작은 디저트와 좋아하는 음료' : '부담 없는 계란덮밥이나 샌드위치';
+      activityStatus.textContent = `${mood}한 오늘은 ${menu}처럼 부담 없는 식사가 어울려요. 이음이와 천천히 먹어볼까요?`;
+    }
   });
     const counselTitle = counsel.querySelector('h2');
     let counselDragging = false;
