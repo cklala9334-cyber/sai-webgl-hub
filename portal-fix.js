@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.querySelector('#modal');
   const enterButton = document.querySelector('#enter');
   if (!controls || !modal || !enterButton) return;
+  const hubCopy = '포털을 선택해 이음이와 함께 서로 다른 이야기의 공간으로 이동해보세요.';
+  document.querySelector('#desc').textContent = hubCopy;
   // The HTML controls are the single source of truth for portal labels.
   // Hide the legacy canvas sprites that were placed below the rings.
   if (window.THREE && THREE.Sprite && !THREE.__saiSpriteWrapped) {
@@ -175,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     counsel.classList.remove('show');
     activities.classList.remove('show');
     rings.classList.remove('hidden');
+    document.querySelector('#desc').textContent = hubCopy;
   });
   function enterFromRing(name, description) {
     document.querySelector('#title').textContent = `${name} 내부`;
