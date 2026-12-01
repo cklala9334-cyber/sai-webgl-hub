@@ -21,13 +21,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(rings);
     const counsel = document.createElement('section');
     counsel.className = 'counsel-panel';
-    counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>마음 털어놓기</h2><p>이음에게 지금 마음을 남겨보세요.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><button type="button" class="save-feeling">마음 남기기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
+    counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음 상담사</h2><p>판단하지 않고 들어드릴게요. 이곳의 응답은 전문 상담을 대신하지 않습니다.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><button type="button" class="save-feeling">상담 이어가기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
     document.body.appendChild(counsel);
     const counselButton = counsel.querySelector('.save-feeling');
     const counselReply = counsel.querySelector('.counsel-reply');
     counselButton.onclick = () => {
       const value = counsel.querySelector('textarea').value.trim();
-      counselReply.textContent = value ? '이음이 당신의 이야기를 조용히 듣고 있어요.' : '짧게라도 괜찮아요. 지금 마음을 한마디 남겨보세요.';
+      if (!value) { counselReply.textContent = '짧게라도 괜찮아요. 지금 마음을 한마디 남겨보세요.'; return; }
+      const urgent = /죽고 싶|사라지고 싶|자해|극단적|목숨을 끊|살기 싫/.test(value);
+      if (urgent) {
+        counselReply.textContent = '지금 혼자 버티지 말아주세요. 즉시 112 또는 119에 연락하고, 가까운 사람에게 지금 곁에 있어 달라고 알려주세요. 이음은 전문 긴급상담을 대신할 수 없습니다.';
+      } else if (/불안|걱정|초조|두려/.test(value)) {
+        counselReply.textContent = '불안과 걱정이 한꺼번에 밀려왔군요. 지금 가장 크게 느껴지는 걱정 하나만 골라, 오늘 할 수 있는 아주 작은 행동을 함께 찾아볼까요?';
+      } else if (/외롭|혼자|쓸쓸/.test(value)) {
+        counselReply.textContent = '혼자라는 느낌이 오래 머물면 마음이 무거워져요. 지금 연락할 수 있는 사람 한 명에게 안부를 보내는 것부터 시작해도 괜찮아요.';
+      } else if (/화가|짜증|분노|속상/.test(value)) {
+        counselReply.textContent = '그만큼 마음이 크게 다쳤거나 무시된 느낌이 있었을 수 있어요. 바로 해결하려 하기보다, 무엇이 가장 속상했는지 한 문장으로 적어볼까요?';
+      } else {
+        counselReply.textContent = '말해줘서 고마워요. 이음이 지금 이야기를 놓치지 않고 듣고 있어요. 그 마음이 생긴 순간에 무슨 일이 있었는지 조금 더 들려주실래요?';
+      }
     };
     const readings = [
       '잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.',
