@@ -1,0 +1,19 @@
+# Local development and generated media
+node_modules/
+.env
+.env.*
+!.env.example
+*.mp4
+*.wav
+*.m4a
+*.msi
+voicebox/
+dist/
+subtitle_cards/
+render_*.ps1
+tokyo_vlog_*
+create_yongyongi_music.js
+yongyongi_today_60s.wav
+
+# Large source models are kept outside the first public deploy
+assets/*.glb
