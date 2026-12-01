@@ -153,11 +153,19 @@ document.addEventListener('DOMContentLoaded', () => {
     counselButton.onclick = () => {
       const value = counsel.querySelector('textarea').value.trim();
       if (!value) { counselReply.textContent = '짧게라도 괜찮아요. 지금 마음을 한마디 남겨보세요.'; return; }
+      const unsafe = /죽고 싶|사라지고 싶|자해|극단적|목숨을 끊|살기 싫|폭력|때리고 싶|죽여|칼로|총으로|욕설|개새|씨발|병신/.test(value);
+      if (unsafe) {
+        counsel.querySelector('.share-feeling input').checked = false;
+        counselReply.textContent = /죽고 싶|사라지고 싶|자해|극단적|목숨을 끊|살기 싫/.test(value)
+          ? '이 내용은 저장하거나 공유하지 않습니다. 지금 위험하다면 혼자 있지 말고 112 또는 119에 연락하거나 가까운 사람에게 즉시 알려주세요.'
+          : '상처를 줄 수 있는 표현이나 폭력적인 내용은 저장·공유할 수 없어요. 마음을 안전한 말로 다시 적어주세요.';
+        return;
+      }
       const share = counsel.querySelector('.share-feeling input').checked;
       const records = JSON.parse(localStorage.getItem('sai-activity-records') || '[]');
       records.push({ type: '마음 털어놓기', text: value, shared: share, at: new Date().toISOString() });
       localStorage.setItem('sai-activity-records', JSON.stringify(records.slice(-30)));
-      if (share && !/죽고 싶|사라지고 싶|자해|극단적|목숨을 끊|살기 싫/.test(value)) {
+      if (share) {
         const cards = JSON.parse(localStorage.getItem('sai-public-cards') || '[]');
         cards.push({ text: value.slice(0, 80), name: '익명의 방문자', at: new Date().toISOString() });
         localStorage.setItem('sai-public-cards', JSON.stringify(cards.slice(-20)));
