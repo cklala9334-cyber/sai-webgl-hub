@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   modalTitle.addEventListener('pointercancel', () => { dragging = false; });
   const decor = document.createElement('div');
   decor.className = 'sai-decor';
-  decor.innerHTML = '<div class="ring-name ring-potato">감자만</div><div class="ring-name ring-cecilia">세실리아</div><div class="ieum-badge">이음 · 마음과 마음 사이<br><small>함께 걷는 동행자</small></div><div class="sai-orb"><span>마음의 우물</span><small>오늘의 감정을 잠시 내려놓는 곳</small></div><div class="sai-lounge"><b>작은 안내 라운지</b><span>잠시 있어도 괜찮아요</span></div><div class="sai-board"><b>경청 게시판</b><span>익명 마음 카드가 머무는 곳</span></div><div class="sai-bench">✦ 별빛 벤치 · 앉아서 쉬기</div>';
+  decor.innerHTML = '<div class="ring-name ring-potato">감자만</div><div class="ring-name ring-cecilia">세실리아</div><div class="ieum-badge">이음 · 마음과 마음 사이<br><small>함께 걷는 동행자</small></div><div class="sai-orb"><span>마음의 우물</span><small>오늘의 감정을 잠시 내려놓는 곳</small></div><div class="sai-lounge"><b>작은 안내 라운지</b><span>잠시 있어도 괜찮아요</span></div><div class="sai-board"><b>마음 카드</b><span>익명으로 나눈 마음이 머무는 곳</span></div><div class="sai-bench">✦ 별빛 벤치 · 앉아서 쉬기</div>';
   document.body.appendChild(decor);
   const lounge = decor.querySelector('.sai-lounge');
   lounge.style.pointerEvents = 'auto';
