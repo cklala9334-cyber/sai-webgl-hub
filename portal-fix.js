@@ -12,9 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => { window.selected = button.dataset.portal; });
   });
   enterButton.addEventListener('click', () => {
-    if (!window.selected) return;
-    document.querySelector('#title').textContent = `${window.selected} 내부`;
-    document.querySelector('#status').textContent = `● ${window.selected}에 머무는 중`;
+    const name = document.querySelector('#mTitle').textContent.replace(/\s*포털\s*$/, '').trim();
+    if (!name) return;
+    document.querySelector('#title').textContent = `${name} 내부`;
+    document.querySelector('#desc').textContent = name === '감자만' ? '포근하고 장난스러운 감정의 방입니다.' : '빛과 소리가 천천히 흐르는 고요한 방입니다.';
+    document.querySelector('#status').textContent = `● ${name}에 머무는 중`;
     document.querySelector('#back').classList.add('show');
     modal.classList.remove('open');
     controls.classList.add('hidden');
