@@ -67,11 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(rings);
     const counsel = document.createElement('section');
     counsel.className = 'counsel-panel';
-    counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음 상담사</h2><p>판단하지 않고 들어드릴게요. 이곳의 응답은 전문 상담을 대신하지 않습니다.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><button type="button" class="save-feeling">상담 이어가기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
+    counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음아, 들어줘</h2><p>판단하지 않고 들어드릴게요. 이곳의 응답은 전문 상담을 대신하지 않습니다.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><button type="button" class="save-feeling">상담 이어가기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
     document.body.appendChild(counsel);
   const activities = document.createElement('section');
   activities.className = 'ieum-activities';
-  activities.innerHTML = '<h2>이음과 함께</h2><p>지금 하고 싶은 활동을 골라보세요.</p><div><button data-activity="walk">이음이와 산책하기</button><button data-activity="run">이음이와 달리기</button><button data-activity="sit">이음이와 앉아 듣기</button><button data-activity="card">마음 카드 남기기</button><button data-activity="meal">오늘의 작은 식사</button></div><div class="activity-status" aria-live="polite"></div>';
+  activities.innerHTML = '<h2>이음이와 함께</h2><p>지금 하고 싶은 활동을 골라보세요.</p><div><button data-activity="walk">이음이와 산책하기</button><button data-activity="run">이음이와 달리기</button><button data-activity="sit">이음이와 앉아 듣기</button><button data-activity="card">마음 카드 남기기</button><button data-activity="meal">오늘의 작은 식사</button></div><div class="activity-status" aria-live="polite"></div>';
   document.body.appendChild(activities);
   const activityStatus = activities.querySelector('.activity-status');
   const activityMessages = {
@@ -113,6 +113,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     counselTitle.addEventListener('pointerup', () => { counselDragging = false; });
     counselTitle.addEventListener('pointercancel', () => { counselDragging = false; });
+    counsel.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('button, textarea, input, a') || event.target === counselTitle) return;
+      counselDragging = true;
+      const rect = counsel.getBoundingClientRect();
+      counselOffsetX = event.clientX - rect.left;
+      counselOffsetY = event.clientY - rect.top;
+      counsel.setPointerCapture?.(event.pointerId);
+    });
+    counsel.addEventListener('pointermove', (event) => {
+      if (!counselDragging) return;
+      counsel.style.right = 'auto';
+      counsel.style.bottom = 'auto';
+      counsel.style.left = `${Math.max(8, Math.min(innerWidth - counsel.offsetWidth - 8, event.clientX - counselOffsetX))}px`;
+      counsel.style.top = `${Math.max(8, Math.min(innerHeight - counsel.offsetHeight - 8, event.clientY - counselOffsetY))}px`;
+    });
+    counsel.addEventListener('pointerup', () => { counselDragging = false; });
   const wishTree = document.createElement('section');
   wishTree.className = 'wish-tree';
   wishTree.classList.add('collapsed');
