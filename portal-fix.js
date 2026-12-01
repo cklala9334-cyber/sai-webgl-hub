@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.querySelector('#modal');
   const enterButton = document.querySelector('#enter');
   if (!controls || !modal || !enterButton) return;
+  // The HTML controls are the single source of truth for portal labels.
+  // Hide the legacy canvas sprites that were placed below the rings.
+  if (window.THREE && THREE.Sprite && THREE.Sprite.prototype) THREE.Sprite.prototype.visible = false;
   controls.style.display = 'none';
   controls.style.zIndex = '10';
   controls.style.top = '190px';
