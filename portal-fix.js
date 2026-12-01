@@ -68,6 +68,28 @@ document.addEventListener('DOMContentLoaded', () => {
     counsel.className = 'counsel-panel';
     counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음 상담사</h2><p>판단하지 않고 들어드릴게요. 이곳의 응답은 전문 상담을 대신하지 않습니다.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><button type="button" class="save-feeling">상담 이어가기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
     document.body.appendChild(counsel);
+    const counselTitle = counsel.querySelector('h2');
+    let counselDragging = false;
+    let counselOffsetX = 0;
+    let counselOffsetY = 0;
+    counselTitle.style.cursor = 'move';
+    counselTitle.title = '여기를 잡고 상담창을 이동하세요';
+    counselTitle.addEventListener('pointerdown', (event) => {
+      counselDragging = true;
+      const rect = counsel.getBoundingClientRect();
+      counselOffsetX = event.clientX - rect.left;
+      counselOffsetY = event.clientY - rect.top;
+      counsel.setPointerCapture?.(event.pointerId);
+    });
+    counselTitle.addEventListener('pointermove', (event) => {
+      if (!counselDragging) return;
+      counsel.style.right = 'auto';
+      counsel.style.bottom = 'auto';
+      counsel.style.left = `${Math.max(8, Math.min(innerWidth - counsel.offsetWidth - 8, event.clientX - counselOffsetX))}px`;
+      counsel.style.top = `${Math.max(8, Math.min(innerHeight - counsel.offsetHeight - 8, event.clientY - counselOffsetY))}px`;
+    });
+    counselTitle.addEventListener('pointerup', () => { counselDragging = false; });
+    counselTitle.addEventListener('pointercancel', () => { counselDragging = false; });
   const wishTree = document.createElement('section');
   wishTree.className = 'wish-tree';
   wishTree.classList.add('collapsed');
