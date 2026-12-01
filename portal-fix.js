@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const wishTree = document.createElement('section');
   wishTree.className = 'wish-tree';
   wishTree.classList.add('collapsed');
-  wishTree.innerHTML = '<button type="button" class="wish-toggle" aria-label="소원나무 열기">✦</button><div class="wish-content"><h2>소원나무</h2><p>오늘의 소원을 한 줄 남겨보세요.</p><input class="wish-name" maxlength="12" placeholder="이름(선택)"><input class="wish-text" maxlength="60" placeholder="나의 소원 한 줄"><button type="button" class="wish-submit">소원 달기</button><div class="wish-list"></div></div>';
+  wishTree.innerHTML = '<button type="button" class="wish-toggle" aria-label="소원나무 열기">✦</button><div class="wish-content"><h2>소원나무</h2><p>오늘의 소원을 한 줄 남겨보세요. (최대 30자)</p><input class="wish-name" maxlength="12" placeholder="이름(선택)"><input class="wish-text" maxlength="30" placeholder="나의 소원 한 줄"><button type="button" class="wish-submit">소원 달기</button><div class="wish-list"></div></div>';
   document.body.appendChild(wishTree);
   const wishList = wishTree.querySelector('.wish-list');
   const maskName = (name) => name.length < 2 ? '익명' : name[0] + '○'.repeat(Math.max(1, name.length - 2)) + name[name.length - 1];
