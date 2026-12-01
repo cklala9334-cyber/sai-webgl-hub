@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.querySelector('#modal');
   const enterButton = document.querySelector('#enter');
   if (!controls || !modal || !enterButton) return;
-  const hubCopy = '포털을 선택해 이음이와 함께 서로 다른 이야기의 공간으로 이동해보세요.';
+  const hubCopy = '포근하고 장난스러운 감자만 포털, 고요한 음악의 방 세실리아 포털에서 새로운 마음의 이야기와 마음 운동을 해보세요.';
   document.querySelector('#desc').textContent = hubCopy;
   // The HTML controls are the single source of truth for portal labels.
   // Hide the legacy canvas sprites that were placed below the rings.
