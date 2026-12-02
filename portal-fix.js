@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     THREE.Sprite = class extends LegacySprite { constructor(material) { super(material); this.visible = false; } };
     THREE.__saiSpriteWrapped = true;
   }
-  controls.style.display = 'none';
+  controls.style.display = 'flex';
   controls.style.zIndex = '10';
   controls.style.top = '190px';
   controls.style.bottom = 'auto';
@@ -129,9 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
   entryNotice.innerHTML = '<div class="entry-kicker">WELCOME TO SAI WORLD</div><h2>사이월드에 오신 것을 환영합니다</h2><div class="entry-ieum-intro"><img src="assets/ieum-guide-character.png" alt="사이월드 안내자 이음이"><span><b>이음이</b><small>정서적 교감을 돕는 AI 페르소나입니다</small></span></div><div class="entry-avatars"></div><div class="entry-selected"></div><div class="entry-mode"><b>누구와 사이월드를 걸을까요, 캐릭터를 골라주세요</b><button type="button" data-entry-mode="together">이음이와 산책하기</button><button type="button" data-entry-mode="solo">나 혼자 걷기</button></div><div class="entry-portal-hint">캐릭터와 동행 방식을 고르면 다음 선택이 열려요.</div><div class="entry-next-actions"><button type="button" class="entry-walk" disabled>이음이와 산책하기</button><button type="button" class="entry-continue" disabled>감자만·세실리아 포털 선택하기</button></div></section>';
   document.body.appendChild(entryNotice);
   entryNotice.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  document.querySelector('.ui')?.style.setProperty('visibility', 'hidden');
-  document.querySelectorAll('canvas, model-viewer, .sai-decor').forEach((element) => element.style.setProperty('visibility', 'hidden'));
+  document.body.style.overflow = '';
+  document.querySelector('.ui')?.style.removeProperty('visibility');
+  document.querySelectorAll('canvas, model-viewer, .sai-decor').forEach((element) => element.style.removeProperty('visibility'));
   entryNotice.style.cssText += 'box-sizing:border-box;width:min(390px,calc(100vw - 32px));padding:16px 14px;border:1px solid #e7bd62aa;border-radius:20px;background:linear-gradient(145deg,#182640f5,#0d1628f5);color:#f4dfb5;box-shadow:0 20px 60px #000b;font-family:inherit;';
   const entryStyle = document.createElement('style');
   entryStyle.textContent = '.entry-notice h2{margin:4px 0 8px;font-size:21px}.entry-ieum-intro{display:flex;align-items:center;gap:8px;margin:8px 0;padding:6px 8px;border:1px solid #e7bd6255;border-radius:12px;background:#101b30}.entry-ieum-intro img{width:34px;height:42px;object-fit:contain}.entry-ieum-intro b,.entry-ieum-intro small{display:block}.entry-ieum-intro b{color:#e7bd62}.entry-ieum-intro small{font-size:9px;color:#bfc9d7}.entry-avatars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.entry-avatars button{min-height:54px;padding:4px 2px;border:1px solid #ffffff33;border-radius:10px;background:#101b30;color:#f4dfb5;font-size:19px;cursor:pointer}.entry-avatars button.selected{border-color:#e7bd62;background:#30486e}.entry-avatars small{display:block;font-size:8px;color:#bfc9d7}.entry-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.entry-mode>b{grid-column:1/-1;font-size:11px}.entry-mode button,.entry-continue{padding:8px;border:1px solid #86c9d977;border-radius:999px;background:#182740;color:#f4dfb5;cursor:pointer}.entry-next-actions{display:flex;gap:6px}.entry-next-actions button{flex:1}.entry-continue{width:100%;margin-top:6px}.entry-continue:disabled{opacity:.4}.entry-selected,.entry-portal-hint{font-size:10px;margin-top:5px;color:#bfc9d7}@media(max-width:700px){.entry-notice{left:10px!important;right:auto!important;top:10px!important;transform:none!important;width:min(390px,calc(100vw - 20px))!important;padding:12px!important}.entry-notice h2{font-size:18px}.entry-avatars{grid-template-columns:repeat(3,1fr);gap:3px}.entry-avatars button{min-height:43px;font-size:16px}.entry-mode button,.entry-continue{padding:6px;font-size:10px}}';
