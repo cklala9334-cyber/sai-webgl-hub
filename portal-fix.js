@@ -176,6 +176,18 @@ document.addEventListener('DOMContentLoaded', () => {
   walkWorld.className = 'walk-world';
   walkWorld.innerHTML = '<button type="button" class="walk-world-close" aria-label="사이월드 산책 나가기">×</button><div class="walk-world-hud"><b>SAI WORLD WALK</b><span>사이월드 입구 · 이음이가 먼저 함께 걷는 중</span><button type="button" class="avatar-open">내 캐릭터 고르기</button></div><div class="walk-sky"><i></i><i></i><i></i><i></i><i></i></div><div class="walk-world-path"></div><div class="world-lamp world-lamp-a">✦<small>가로등</small></div><div class="world-lamp world-lamp-b">✦<small>가로등</small></div><div class="world-rock">◒<small>너른 바위</small></div><div class="world-garden">✿　❀　✿<small>꽃과 잔디마당</small></div><div class="world-facility"><span>♧ 화장실</span><span>♧ 식수대</span><span>☕ 별빛 간식</span></div><div class="world-shops"><button type="button" data-shop="사이원"><b>사이원</b><small>악세서리 · 놀이용품</small><em>머리띠 · 리본 · 공 · 미니카 · 줄넘기 · 모자 · 운동화</em></button><button type="button" data-shop="사이카페"><b>사이카페</b><small>간식 · 음료</small><em>막대사탕 · 휘몰이감자 · 별사탕 · 젤리 · 팝콘 · 피자 · 주스</em></button><button type="button" data-shop="사이수비니어"><b>사이수비니어</b><small>책 · 문구 · 선물</small><em>동화책 · 스케치북 · 색연필 · 인형 · 엽서</em></button></div><div class="world-avatar world-ieum"><img src="assets/ieum-guide-character.png" alt="사이월드를 안내하는 이음이"><b>이음이</b><small>AI 산책 메이트 · 문장 큐레이터</small></div><div class="world-avatar world-walker">●<b>다른 산책자</b><small>응원이 필요해요</small></div><div class="world-avatar world-visitor">●<b>나</b></div><div class="walk-presence" aria-live="polite"><span>♬ 발걸음 소리</span><span>〰 바람 소리</span><b>이음이가 먼저 함께 걷는 중</b></div><div class="avatar-picker"><b>사이월드에서 어떤 모습으로 걸을까요?</b><button type="button" data-avatar="✦" data-name="별빛 여행자">✦<small>별빛 여행자</small></button><button type="button" data-avatar="🐰" data-name="토끼 산책자">🐰<small>토끼 산책자</small></button><button type="button" data-avatar="🐱" data-name="고양이 탐험가">🐱<small>고양이 탐험가</small></button><button type="button" data-avatar="🎩" data-name="모자 쓴 여행자">🎩<small>모자 쓴 여행자</small></button></div><div class="world-guide"><b>이음이</b><p>어서 와요. 사람이 없어도 괜찮아요. 저는 먼저 곁에서 걷고, 지금의 마음에 맞는 문장을 골라드릴게요.</p><div><button type="button" class="world-guide-next">다음 안내</button><button type="button" class="world-guide-rest">벤치에 앉아 쉬기</button><button type="button" class="world-guide-taste">작은 맛보기</button><button type="button" class="world-connect">다른 산책자 만나기</button></div></div><div class="world-caption">이동해서 이음이와 함께 걸어보세요<br><small>WASD · 방향키 · 화면 클릭으로 이동</small></div><button type="button" class="world-route-button">산책 코스 열기</button>';
   document.body.appendChild(walkWorld);
+  entryNotice.addEventListener('click', (event) => {
+    if (!event.target.closest('.entry-walk')) return;
+    const selectedVisitor = walkWorld.querySelector('.world-visitor');
+    selectedVisitor.firstChild.textContent = selectedAvatar || '✦';
+    selectedVisitor.querySelector('b').textContent = selectedName || '나';
+    selectedVisitor.classList.add('chosen');
+    closeEntryNotice();
+    rings.classList.remove('locked');
+    document.querySelector('#status').textContent = `● ${selectedName || selectedAvatar || '나'} · 이음이와 산책하는 중`;
+    walkWorld.classList.add('show');
+    walkWorld.focus();
+  });
   const spaceNav = document.createElement('nav');
   spaceNav.className = 'space-nav';
   spaceNav.innerHTML = '<span>다음에는 어디로 갈까요?</span><button type="button" class="space-nav-walk">이음이와 산책길</button><button type="button" class="space-nav-hub">메인 Hub</button>';
