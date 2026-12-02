@@ -125,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
   rings.classList.add('locked');
   const entryNotice = document.createElement('section');
   entryNotice.className = 'entry-notice';
+  entryNotice.style.cssText = 'position:fixed;left:24px;top:50%;bottom:auto;transform:translateY(-50%);z-index:99999;display:block;visibility:visible;opacity:1;pointer-events:auto;max-height:calc(100vh - 32px);overflow:auto;';
   entryNotice.innerHTML = '<div class="entry-kicker">WELCOME TO SAI WORLD</div><h2>사이월드에 오신 것을 환영합니다</h2><div class="entry-ieum-intro"><img src="assets/ieum-guide-character.png" alt="사이월드 안내자 이음이"><span><b>이음이</b><small>정서적 교감을 돕는 AI 페르소나입니다</small></span></div><div class="entry-avatars"></div><div class="entry-selected"></div><div class="entry-mode"><b>누구와 사이월드를 걸을까요, 캐릭터를 골라주세요</b><button type="button" data-entry-mode="together">이음이와 산책하기</button><button type="button" data-entry-mode="solo">나 혼자 걷기</button></div><div class="entry-portal-hint">캐릭터와 동행 방식을 고르면 다음 선택이 열려요.</div><div class="entry-next-actions"><button type="button" class="entry-walk" disabled>이음이와 산책하기</button><button type="button" class="entry-continue" disabled>감자만·세실리아 포털 선택하기</button></div></section>';
   document.body.appendChild(entryNotice);
   entryNotice.classList.add('show');
