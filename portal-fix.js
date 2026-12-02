@@ -1,3 +1,8 @@
+// Keep the public front-page URL clean after a cache-busting deployment link.
+if (window.location.search || window.location.hash) {
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
 // Stable HTML controls for the two portals. These remain usable even when
 // the 3D canvas or the model-viewer overlaps the visual portal labels.
 document.addEventListener('DOMContentLoaded', () => {
