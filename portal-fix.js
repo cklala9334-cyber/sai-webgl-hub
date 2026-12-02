@@ -257,7 +257,8 @@ document.addEventListener('DOMContentLoaded', () => {
   walkWorld.querySelector('.world-guide-taste').onclick = () => { guideText.textContent = '오늘의 작은 맛보기는 별빛 쿠키와 따뜻한 마음차예요. 천천히 맛보고 다시 걸어가요.'; };
   walkWorld.querySelector('.world-connect').onclick = () => { guideText.textContent = '지금 함께 걸을 수 있는 산책자가 있어요. 먼저 인사를 건네지 않아도, 같은 길을 천천히 걸어볼 수 있어요.'; walkWorld.querySelector('.world-walker small').textContent = '같은 길을 걷는 중'; walkWorld.querySelector('.walk-presence b').textContent = '이음이와 다른 산책자가 함께 걷는 중'; document.querySelector('#status').textContent = '● 이음이와 산책자 곁에 머무는 중'; };
   const shopMessages = { 사이원: '사이원에는 오늘의 기분을 꾸며줄 머리띠와 리본, 작은 공과 미니카가 있어요. 가볍게 골라볼까요?', 사이카페: '사이카페의 별사탕, 젤리, 팝콘과 미니별 아이스크림을 맛보세요. 피치주스와 귤도 준비되어 있어요.', 사이수비니어: '사이수비니어에는 동화책과 스케치북, 색연필, 인형, 엽서가 있어요. 마음에 남는 것을 골라보세요.' };
-  walkWorld.querySelectorAll('[data-shop]').forEach((shop) => shop.onclick = () => { guideText.textContent = shopMessages[shop.dataset.shop]; });
+  const shopPositions = { 사이원: [18, 60], 사이카페: [50, 72], 사이수비니어: [82, 58] };
+  walkWorld.querySelectorAll('[data-shop]').forEach((shop) => shop.onclick = () => { const [x, y] = shopPositions[shop.dataset.shop] || [50, 70]; moveTogether(x, y); guideText.textContent = shopMessages[shop.dataset.shop]; walkWorld.querySelector('.walk-presence b').textContent = `${shop.dataset.shop}으로 함께 이동하는 중`; document.querySelector('#status').textContent = `● 이음이와 ${shop.dataset.shop}에 도착하는 중`; walkWorld.focus(); });
   let walkStep = 0;
   const walkMessages = ['사이월드 입구에 도착했어요. 별빛 벤치에서 주변의 빛을 천천히 바라보세요.', '마음의 우물 곁에 도착했어요. 내려놓고 싶은 감정을 하나 골라보세요.', '소원나무 앞에 도착했어요. 오늘의 작은 바람을 남겨보세요.'];
   walkCourse.querySelector('.walk-course-close').onclick = () => walkCourse.classList.remove('show');
