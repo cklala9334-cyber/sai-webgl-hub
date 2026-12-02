@@ -167,14 +167,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const ieum = walkWorld.querySelector('.world-ieum');
   let visitorX = 51;
   let visitorY = 17;
-  const moveTogether = (nextX, nextY = visitorY) => { visitorX = Math.max(12, Math.min(82, nextX)); visitorY = Math.max(10, Math.min(72, nextY)); visitor.style.left = `${visitorX}%`; visitor.style.bottom = `${visitorY}%`; ieum.style.left = `${Math.max(8, visitorX - 9)}%`; ieum.style.bottom = `${Math.max(10, visitorY + 2)}%`; ieum.classList.add('manual'); };
+  const moveTogether = (nextX, nextY = visitorY) => { visitorX = Math.max(8, Math.min(88, nextX)); visitorY = Math.max(8, Math.min(84, nextY)); visitor.style.left = `${visitorX}%`; visitor.style.bottom = `${visitorY}%`; ieum.style.left = `${Math.max(5, visitorX - 9)}%`; ieum.style.bottom = `${Math.max(8, Math.min(86, visitorY + 2))}%`; ieum.classList.add('manual'); };
   const presence = walkWorld.querySelector('.walk-presence');
   let audioContext;
   const makeStepSound = () => { try { audioContext ||= new AudioContext(); const osc = audioContext.createOscillator(); const gain = audioContext.createGain(); osc.frequency.value = 105; gain.gain.setValueAtTime(.035, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .12); osc.connect(gain).connect(audioContext.destination); osc.start(); osc.stop(audioContext.currentTime + .12); } catch (_) {} };
   const handleWalkKey = (event) => { if (!walkWorld.classList.contains('show') || event.target.matches('input,textarea,button')) return; const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; const vectors = {ArrowLeft:[-2,0],a:[-2,0],ArrowRight:[2,0],d:[2,0],ArrowUp:[0,2],w:[0,2],ArrowDown:[0,-2],s:[0,-2]}; if (vectors[key]) { event.preventDefault(); moveTogether(visitorX + vectors[key][0], visitorY + vectors[key][1]); makeStepSound(); presence.classList.add('moving'); clearTimeout(presence._idle); presence._idle = setTimeout(() => presence.classList.remove('moving'), 900); } };
   walkWorld.addEventListener('keydown', handleWalkKey);
   document.addEventListener('keydown', handleWalkKey);
-  walkWorld.addEventListener('click', (event) => { if (event.target.closest('button,.world-guide,.world-shops,.walk-world-hud')) return; moveTogether((event.clientX / innerWidth) * 100, 10 + ((innerHeight - event.clientY) / innerHeight) * 62); });
+  walkWorld.addEventListener('click', (event) => { if (event.target.closest('button,.world-guide,.world-shops,.walk-world-hud')) return; moveTogether((event.clientX / innerWidth) * 100, 8 + ((innerHeight - event.clientY) / innerHeight) * 76); });
   walkWorld.tabIndex = 0;
   walkWorld.addEventListener('click', () => walkWorld.focus(), { once: true });
   const guideMessages = [`여기는 사이월드 입구예요. 오늘의 주제는 “${routineThemes[routineIndex]}”. 우리 벤치까지 나란히 걸어볼까요?`, '저기 너른 바위가 보여요. 대화 없이도 같은 풍경을 바라보는 것만으로 충분해요.', `오늘의 문장은 “${routineSentences[routineIndex]}”예요. 마음의 우물 곁에서 잠시 들어볼까요?`, '꽃이 핀 잔디마당이에요. 바람 소리를 들으며 천천히 걸어요. 식수대와 화장실도 이쪽에 있어요.', '마지막은 WISH TREE예요. 오늘의 마음을 작은 카드 하나로 남겨두면 다음 방문 때 다시 만날 수 있어요.'];
