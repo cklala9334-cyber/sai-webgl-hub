@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   decor.innerHTML = '<div class="ring-name ring-potato">감자만</div><div class="ring-name ring-cecilia">세실리아</div><div class="ieum-badge">이음 · 마음과 마음 사이<br><small>함께 걷는 동행자</small></div><div class="sai-orb"><span>마음의 우물</span><small>오늘의 감정을 잠시 내려놓는 곳</small></div><div class="sai-lounge"><b>작은 안내 라운지</b><span>잠시 있어도 괜찮아요</span></div><div class="sai-board"><b>마음 카드</b><span>익명으로 나눈 마음이 머무는 곳</span></div><div class="sai-bench">✦ 별빛 벤치 · 앉아서 쉬기</div>';
   document.body.appendChild(decor);
   const lounge = decor.querySelector('.sai-lounge');
+  const board = decor.querySelector('.sai-board');
   lounge.style.pointerEvents = 'auto';
   lounge.style.cursor = 'pointer';
   lounge.setAttribute('role', 'button');
@@ -61,6 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   lounge.onclick = sitInLounge;
   lounge.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') sitInLounge(); };
+  board.style.pointerEvents = 'auto';
+  board.style.cursor = 'pointer';
+  board.setAttribute('role', 'button');
+  board.setAttribute('tabindex', '0');
   const rings = document.createElement('div');
   rings.className = 'ring-actions';
   rings.innerHTML = '<button class="ring-hit potato-hit"><b>감자만</b><small>따뜻한 놀이의 방</small><em>이음과 함께 입장</em></button><button class="ring-hit cecilia-hit"><b>세실리아</b><small>고요한 음악의 방</small><em>이음과 함께 입장</em></button>';
@@ -69,6 +74,15 @@ document.addEventListener('DOMContentLoaded', () => {
     counsel.className = 'counsel-panel';
     counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음아, 들어줘</h2><p>판단하지 않고 들어드릴게요. 이곳의 응답은 전문 상담을 대신하지 않습니다.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><label class="share-feeling"><input type="checkbox"> 이 마음을 익명 마음 카드로 나누기</label><button type="button" class="save-feeling">상담 이어가기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
     document.body.appendChild(counsel);
+  const cardWall = document.createElement('section');
+  cardWall.className = 'card-wall';
+  cardWall.innerHTML = '<button type="button" class="card-wall-close" aria-label="마음 카드 닫기">×</button><h2>마음 카드</h2><p>익명으로 나눈 마음이 잠시 머무는 곳</p><div class="card-wall-list"></div>';
+  document.body.appendChild(cardWall);
+  const renderCardWall = () => { const cards = JSON.parse(localStorage.getItem('sai-public-cards') || '[]'); const visible = cards.length ? cards.slice(-8).reverse() : [{text:'오늘도 잘 버텨낸 나를 다정하게 바라보기',name:'익명의 방문자'},{text:'작은 평안이 오래 머물기를',name:'익명의 방문자'}]; cardWall.querySelector('.card-wall-list').innerHTML = visible.map(card => `<article><span>✦</span><p>${card.text}</p><small>${card.name || '익명의 방문자'}</small></article>`).join(''); };
+  const openCardWall = () => { renderCardWall(); cardWall.classList.add('show'); };
+  board.onclick = openCardWall;
+  board.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') openCardWall(); };
+  cardWall.querySelector('.card-wall-close').onclick = () => cardWall.classList.remove('show');
   const activities = document.createElement('section');
   activities.className = 'ieum-activities';
   activities.innerHTML = '<button type="button" class="activity-close" aria-label="이음이와 함께 닫기">×</button><h2>이음이와 함께</h2><p>지금 하고 싶은 활동을 골라보세요.</p><div><button data-activity="walk">이음이와 산책하기</button><button data-activity="run">이음이와 달리기</button><button data-activity="sit">이음이와 앉아 듣기</button><button data-activity="card">마음 카드 남기기</button><button data-activity="meal">오늘의 작은 식사</button></div><div class="activity-status" aria-live="polite"></div>';
@@ -243,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
   style.textContent += '.sai-lounge,.sai-board{min-width:180px;min-height:52px;overflow:visible}.sai-lounge:before{content:"☕";position:absolute;left:-13px;top:-22px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #e7bd62aa;border-radius:50%;background:#17243bf2;color:#f4dfb5;font-size:21px;box-shadow:0 0 18px #e7bd6255}.sai-lounge:after{content:"﹏﹏﹏";position:absolute;left:12px;bottom:-13px;color:#86c9d9aa;letter-spacing:2px;font-size:16px}.sai-board:before{content:"✦  ✦  ✦";position:absolute;right:10px;top:-18px;color:#f4dfb5;font-size:12px;text-shadow:0 0 10px #e7bd62}.sai-board:after{content:"♥  ♥  ♥";position:absolute;right:14px;bottom:-12px;color:#d9a7c7aa;font-size:11px;letter-spacing:4px}.sai-board b,.sai-board span,.sai-lounge b,.sai-lounge span{position:relative;z-index:1}.sai-lounge:hover:before{animation:saiGlow 1.5s ease-in-out infinite}.sai-board:hover:after{color:#e7bd62;transform:translateY(-3px)}';
   style.textContent += '@media(min-width:701px){.wish-tree.collapsed .wish-sign{right:38px;bottom:150px}.wish-tree.collapsed .wish-sign:before{top:-30px;height:30px}.ieum-badge{bottom:72px}.sai-bench{left:83%;bottom:92px;transform:translateX(-50%)}}@media(max-width:700px){.wish-tree.collapsed .wish-sign{right:10px;bottom:112px}.wish-tree.collapsed .wish-sign:before{top:-24px;height:24px}.ieum-badge{bottom:54px}.sai-bench{left:78%;bottom:92px;transform:translateX(-50%)}}';
   style.textContent += '@media(min-width:701px){.sai-orb{left:66%;top:23%;z-index:6}.sai-lounge{left:34px;bottom:42px;min-width:220px;padding:16px 18px}.sai-board{right:34px;bottom:42px;min-width:220px;padding:16px 18px}.sai-lounge b,.sai-board b{font-size:15px;letter-spacing:.04em}.sai-lounge span,.sai-board span{font-size:11px}}@media(max-width:700px){.sai-orb{left:62%;top:22%;z-index:6}.sai-lounge{left:14px;bottom:30px}.sai-board{right:14px;bottom:30px}}';
+  style.textContent += '.card-wall{position:fixed;right:34px;bottom:120px;width:360px;max-height:62vh;overflow:auto;z-index:70;display:none;padding:20px;border:1px solid #e7bd6299;border-radius:22px;background:linear-gradient(145deg,#17243bf5,#0d1526f5);box-shadow:0 20px 60px #000b}.card-wall.show{display:block}.card-wall h2{margin:0;color:#f4dfb5;font-size:24px;font-weight:400}.card-wall>p{margin:5px 0 15px;color:#bfc9d7;font-size:12px}.card-wall-close{position:absolute;right:12px;top:8px;background:transparent!important;color:#f4dfb5!important;border:0!important;font-size:24px!important}.card-wall-list{display:grid;gap:10px}.card-wall article{padding:13px 14px;border:1px solid #e7bd6255;border-radius:14px;background:#111a2ce8}.card-wall article span{color:#e7bd62}.card-wall article p{margin:6px 0;color:#f1eadb;font-size:14px;line-height:1.45}.card-wall article small{color:#9faaba;font-size:10px}@media(max-width:700px){.card-wall{left:14px;right:14px;bottom:92px;width:auto;max-height:58vh}}';
   style.textContent += '.wish-lanterns{position:absolute;inset:0;z-index:5;pointer-events:none}.wish-lanterns i{position:absolute;top:155px;left:calc(50% + (var(--i) - 4) * 30px);color:#ffd978;font-style:normal;font-size:22px;text-shadow:0 0 8px #ffb52e,0 0 20px #ffd978;animation:saiGlow 2.2s ease-in-out infinite}.wish-lanterns i:after{content:"";position:absolute;left:50%;top:-22px;width:1px;height:20px;background:#d9bd80}.wish-tree[data-wish-count="0"] .wish-lanterns{display:none}';
   style.textContent += '.wish-tree.collapsed:after{opacity:.72;background:radial-gradient(ellipse at 50% 20%,#f7e6b5 0 4%,transparent 5%),radial-gradient(ellipse at 28% 40%,#e7bd6288 0 13%,transparent 14%),radial-gradient(ellipse at 72% 40%,#e7bd6288 0 13%,transparent 14%),radial-gradient(ellipse at 42% 68%,#e7bd6277 0 15%,transparent 16%),radial-gradient(ellipse at 63% 72%,#e7bd6277 0 14%,transparent 15%);transform:translateX(-50%) rotate(-3deg)}.wish-tree.collapsed:before{background:linear-gradient(90deg,transparent,#e9b15c,#b9793e,#e9b15c,transparent);box-shadow:0 0 18px #e9b15c55}.wish-tree.collapsed .wish-toggle:after{font-weight:500}';
   style.textContent += '@media(max-width:700px){.wish-tree.collapsed .wish-toggle:after{top:218px;font-size:10px}}';
