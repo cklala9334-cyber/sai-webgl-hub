@@ -540,5 +540,23 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('open');
     controls.classList.add('hidden');
   });
+  entryNotice.querySelector('[data-entry-mode="solo"]').onclick = () => {
+    if (!selectedAvatar) {
+      entryNotice.querySelector('.entry-portal-hint').textContent = '먼저 아래에서 캐릭터를 선택해주세요.';
+      return;
+    }
+    const selectedVisitor = walkWorld.querySelector('.world-visitor');
+    selectedVisitor.firstChild.textContent = selectedAvatar;
+    selectedVisitor.querySelector('b').textContent = selectedName || '나';
+    selectedVisitor.dataset.age = selectedAge;
+    selectedVisitor.dataset.gender = selectedGender;
+    selectedVisitor.classList.add('chosen');
+    selectedMode = 'solo';
+    closeEntryNotice();
+    rings.classList.remove('locked');
+    walkWorld.classList.add('solo-mode', 'show');
+    document.querySelector('#status').textContent = `● ${selectedName || selectedAvatar} · 혼자 사이월드를 걷는 중`;
+    walkWorld.focus();
+  };
   document.querySelector('#back').addEventListener('click', () => spaceNav.classList.remove('show'));
 });
