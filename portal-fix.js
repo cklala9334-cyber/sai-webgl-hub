@@ -109,10 +109,10 @@ document.addEventListener('DOMContentLoaded', () => {
   activities.querySelector('.activity-close').onclick = () => activities.classList.remove('show');
   const walkCourse = document.createElement('section');
   walkCourse.className = 'walk-course';
-  walkCourse.innerHTML = '<button type="button" class="walk-course-close" aria-label="산책 코스 닫기">×</button><div class="walk-kicker">IEUM WALK · 천천히 걷는 길</div><h2>이음이와 산책하기</h2><p class="walk-intro">서두르지 말고, 세 장소를 지나며 지금의 마음을 가볍게 바라봐요.</p><div class="walk-route"><div class="walk-stop active"><i>01</i><b>별빛 입구</b><span>오늘의 걸음을 시작해요</span></div><div class="walk-line"></div><div class="walk-stop"><i>02</i><b>마음의 우물</b><span>감정을 잠시 내려놓아요</span></div><div class="walk-line"></div><div class="walk-stop"><i>03</i><b>WISH TREE</b><span>작은 소원을 남겨요</span></div></div><div class="walk-status">첫 번째 장소에 도착했어요. 주변의 빛을 천천히 바라보세요.</div><button type="button" class="walk-next">산책 시작하기</button></section>';
+  walkCourse.innerHTML = '<button type="button" class="walk-course-close" aria-label="산책 코스 닫기">×</button><div class="walk-kicker">SAI WORLD WALK · 천천히 걷는 길</div><h2>이음이와 사이월드 산책</h2><p class="walk-intro">사이월드의 빛과 장소를 천천히 지나며, 지금의 마음을 가볍게 바라봐요.</p><div class="walk-route"><div class="walk-stop active"><i>01</i><b>사이월드 입구</b><span>별빛 벤치에서 걸음을 시작해요</span></div><div class="walk-line"></div><div class="walk-stop"><i>02</i><b>마음의 우물</b><span>감정을 잠시 내려놓아요</span></div><div class="walk-line"></div><div class="walk-stop"><i>03</i><b>WISH TREE</b><span>작은 소원을 남겨요</span></div></div><div class="walk-status">사이월드 입구에 도착했어요. 별빛 벤치에서 주변의 빛을 천천히 바라보세요.</div><button type="button" class="walk-next">산책 시작하기</button></section>';
   document.body.appendChild(walkCourse);
   let walkStep = 0;
-  const walkMessages = ['첫 번째 장소에 도착했어요. 주변의 빛을 천천히 바라보세요.', '마음의 우물 곁에 도착했어요. 내려놓고 싶은 감정을 하나 골라보세요.', '소원나무 앞에 도착했어요. 오늘의 작은 바람을 남겨보세요.'];
+  const walkMessages = ['사이월드 입구에 도착했어요. 별빛 벤치에서 주변의 빛을 천천히 바라보세요.', '마음의 우물 곁에 도착했어요. 내려놓고 싶은 감정을 하나 골라보세요.', '소원나무 앞에 도착했어요. 오늘의 작은 바람을 남겨보세요.'];
   walkCourse.querySelector('.walk-course-close').onclick = () => walkCourse.classList.remove('show');
   walkCourse.querySelector('.walk-next').onclick = () => {
     if (walkStep < 2) walkStep += 1;
