@@ -150,6 +150,11 @@ document.addEventListener('DOMContentLoaded', () => {
     counsel.className = 'counsel-panel';
     counsel.innerHTML = '<div class="counsel-tabs"><button type="button" class="active" data-tab="write">마음 털어놓기</button><button type="button" data-tab="read">시·명언·잠언</button><button type="button" data-tab="bible">성경 읽기</button></div><div class="counsel-view counsel-write"><h2>이음아, 들어줘</h2><p>이음이는 실제 상담자가 아닌, 정서적 교감을 돕는 AI 동행자예요. 전문 상담이 필요할 때는 적절한 도움을 찾아주세요.</p><textarea aria-label="상담 내용" placeholder="지금 어떤 마음인가요?"></textarea><label class="share-feeling"><input type="checkbox"> 이 마음을 익명 마음 카드로 나누기</label><button type="button" class="save-feeling">마음 남기기</button><div class="counsel-reply" aria-live="polite"></div></div><div class="counsel-view counsel-reading" hidden><h2>오늘의 문장</h2><p class="reading-text">잠시 멈춰도 괜찮아요. 마음은 멈춘 자리에서 다시 방향을 찾기도 하니까요.</p><button type="button" class="next-reading">다른 문장 읽기</button></div><div class="counsel-view counsel-bible" hidden><h2>성경 읽기</h2><p>오늘의 마음에 맞는 말씀을 직접 찾아 읽어보세요.</p><a href="https://www.bible.com/ko" target="_blank" rel="noopener">성경 읽기 열기</a></div>';
     document.body.appendChild(counsel);
+    const bibleLink = counsel.querySelector('.counsel-bible a');
+    bibleLink.removeAttribute('href');
+    bibleLink.removeAttribute('target');
+    bibleLink.textContent = '오늘의 한 줄 말씀 읽기';
+    bibleLink.onclick = (event) => { event.preventDefault(); const verses = ['수고하고 무거운 짐 진 자들아 다 내게로 오라.','내가 너와 함께 함이라. 두려워하지 말라.','사랑은 오래 참고 사랑은 온유하며.','평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라.']; const index = Number(localStorage.getItem('sai-bible-line') || 0); counsel.querySelector('.counsel-bible p').textContent = `오늘의 한 줄 말씀 · “${verses[index % verses.length]}”`; localStorage.setItem('sai-bible-line', String(index + 1)); };
   const cardWall = document.createElement('section');
   cardWall.className = 'card-wall';
   cardWall.innerHTML = '<button type="button" class="card-wall-close" aria-label="마음 카드 닫기">×</button><div class="card-wall-hero"><span>✦</span><b>마음 카드</b><small>익명으로 나눈 마음이 잠시 머무는 곳</small></div><div class="card-wall-list"></div><div class="card-wall-actions"><button type="button" data-card-action="write">내 마음도 한마디</button><button type="button" data-card-action="walk">이음이와 산책하기</button><button type="button" data-card-action="counsel">이음아, 들어줘</button></div>';
