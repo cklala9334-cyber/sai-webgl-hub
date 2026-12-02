@@ -146,11 +146,13 @@ document.addEventListener('DOMContentLoaded', () => {
   walkWorld.appendChild(routinePanel);
   const routineThemes = ['천천히 시작하는 날','마음에 햇살을 켜는 날','작은 용기를 발견하는 날','아무 말 없이 쉬어가는 날','다시 만나 반가운 날'];
   const routineSentences = ['오늘은 서두르지 않아도 괜찮아요.','마음은 조용한 곳에서 방향을 찾기도 해요.','작은 걸음도 분명히 나아가는 중이에요.','말없이 함께 있는 시간도 충분한 위로예요.','다시 찾아온 마음을 이음이가 반갑게 맞이해요.'];
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const visitKey = 'sai-world-visits';
   const visitCount = Number(localStorage.getItem(visitKey) || 0) + 1;
   localStorage.setItem(visitKey, String(visitCount));
-  const routineIndex = (visitCount - 1) % routineThemes.length;
+  const dayNumber = Math.floor(new Date(todayKey).getTime() / 86400000);
+  const routineIndex = ((dayNumber % routineThemes.length) + routineThemes.length) % routineThemes.length;
   routinePanel.querySelector('.routine-theme').textContent = routineThemes[routineIndex];
   routinePanel.querySelector('.routine-count').textContent = `${visitCount}번째 산책 · ${todayKey} · 이음이의 오늘 문장: “${routineSentences[routineIndex]}”`;
   const stepKey = 'sai-world-steps';
