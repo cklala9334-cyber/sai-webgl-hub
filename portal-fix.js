@@ -24,6 +24,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const brandObserver = new MutationObserver(() => applySaiusBrand());
   brandObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   applySaiusBrand();
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    brand.firstChild.nodeValue = '사이어스';
+    const brandSub = brand.querySelector('small');
+    if (brandSub) brandSub.textContent = '마음과 마음 사이 · SAI-US HUB';
+  }
+  const pageTitle = document.querySelector('#title');
+  if (pageTitle && pageTitle.textContent.trim() === '메인 Hub') pageTitle.textContent = '사이어스 Hub';
+  const pageDesc = document.querySelector('#desc');
+  if (pageDesc && pageDesc.textContent.includes('사이의 중앙')) pageDesc.textContent = '사이어스의 중앙 광장입니다. 포털을 선택해 서로 다른 이야기의 공간으로 이동해보세요.';
   const controls = document.querySelector('#portalControls');
   const modal = document.querySelector('#modal');
   const enterButton = document.querySelector('#enter');
