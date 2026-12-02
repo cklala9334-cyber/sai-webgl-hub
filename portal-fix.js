@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const loungePanel = document.createElement('section');
   loungePanel.className = 'lounge-panel';
-  loungePanel.innerHTML = '<button type="button" class="lounge-panel-close" aria-label="작은 안내 라운지 닫기">×</button><div class="lounge-panel-images"><img src="assets/small-information-lounge.png" alt="작은 안내 라운지 안내판"><img src="assets/small-lounge-interior.png" alt="따뜻한 작은 안내 라운지 내부"></div><div class="lounge-panel-copy"><b>잠시 있어도 괜찮아요</b><span>차 한 잔처럼 천천히 머물며, 필요한 안내를 살펴보세요.</span></div><div class="lounge-choices"><button type="button" data-lounge-choice="card">마음 카드 둘러보기</button><button type="button" data-lounge-choice="ieum">이음이와 함께</button></div>';
+  loungePanel.innerHTML = '<button type="button" class="lounge-panel-close" aria-label="작은 안내 라운지 닫기">×</button><div class="lounge-panel-images"><img src="assets/small-information-lounge.png" alt="작은 안내 라운지 안내판"><img src="assets/small-lounge-interior.png" alt="따뜻한 작은 안내 라운지 내부"></div><div class="lounge-panel-copy"><b>잠시 있어도 괜찮아요</b><span>차 한 잔처럼 천천히 머물며, 필요한 안내를 살펴보세요.</span></div><div class="lounge-choices"><button type="button" data-lounge-choice="card">마음 카드 둘러보기</button><button type="button" data-lounge-choice="ieum">이음이와 함께</button><button type="button" data-lounge-choice="well">마음의 우물</button></div>';
   document.body.appendChild(loungePanel);
   const openLounge = () => { sitInLounge(); loungePanel.classList.add('show'); };
   lounge.onclick = openLounge;
@@ -71,7 +71,15 @@ document.addEventListener('DOMContentLoaded', () => {
   loungePanel.querySelectorAll('[data-lounge-choice]').forEach((button) => button.onclick = () => {
     loungePanel.classList.remove('show');
     if (button.dataset.loungeChoice === 'card') board.click();
-    if (button.dataset.loungeChoice === 'ieum') document.querySelector('.ieum-badge')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    if (button.dataset.loungeChoice === 'ieum') document.querySelector('.ieum-activities')?.classList.add('show');
+    if (button.dataset.loungeChoice === 'well') {
+      document.querySelector('#title').textContent = '마음의 우물';
+      document.querySelector('#desc').textContent = '오늘의 감정을 잠시 내려놓는 곳입니다.';
+      document.querySelector('#status').textContent = '● 마음의 우물에 머무는 중';
+      document.querySelector('#toast').textContent = '마음의 우물로 이동했습니다';
+      document.querySelector('#toast').classList.add('show');
+      setTimeout(() => document.querySelector('#toast').classList.remove('show'), 1800);
+    }
   });
   board.style.pointerEvents = 'auto';
   board.style.cursor = 'pointer';
