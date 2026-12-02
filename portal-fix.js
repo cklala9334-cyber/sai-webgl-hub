@@ -60,8 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#toast').classList.add('show');
     setTimeout(() => document.querySelector('#toast').classList.remove('show'), 1800);
   };
-  lounge.onclick = sitInLounge;
-  lounge.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') sitInLounge(); };
+  const loungePanel = document.createElement('section');
+  loungePanel.className = 'lounge-panel';
+  loungePanel.innerHTML = '<button type="button" class="lounge-panel-close" aria-label="작은 안내 라운지 닫기">×</button><div class="lounge-panel-images"><img src="assets/small-information-lounge.png" alt="작은 안내 라운지 안내판"><img src="assets/small-lounge-interior.png" alt="따뜻한 작은 안내 라운지 내부"></div><div class="lounge-panel-copy"><b>잠시 있어도 괜찮아요</b><span>차 한 잔처럼 천천히 머물며, 필요한 안내를 살펴보세요.</span></div>';
+  document.body.appendChild(loungePanel);
+  const openLounge = () => { sitInLounge(); loungePanel.classList.add('show'); };
+  lounge.onclick = openLounge;
+  lounge.onkeydown = (event) => { if (event.key === 'Enter' || event.key === ' ') openLounge(); };
+  loungePanel.querySelector('.lounge-panel-close').onclick = () => loungePanel.classList.remove('show');
   board.style.pointerEvents = 'auto';
   board.style.cursor = 'pointer';
   board.setAttribute('role', 'button');
@@ -76,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(counsel);
   const cardWall = document.createElement('section');
   cardWall.className = 'card-wall';
-  cardWall.innerHTML = '<button type="button" class="card-wall-close" aria-label="마음 카드 닫기">×</button><h2>마음 카드</h2><p>익명으로 나눈 마음이 잠시 머무는 곳</p><div class="card-wall-list"></div>';
+  cardWall.innerHTML = '<button type="button" class="card-wall-close" aria-label="마음 카드 닫기">×</button><div class="card-wall-hero"><span>✦</span><b>마음 카드</b><small>익명으로 나눈 마음이 잠시 머무는 곳</small></div><div class="card-wall-list"></div>';
   document.body.appendChild(cardWall);
   const renderCardWall = () => { const cards = JSON.parse(localStorage.getItem('sai-public-cards') || '[]'); const visible = cards.length ? cards.slice(-8).reverse() : [{text:'오늘도 잘 버텨낸 나를 다정하게 바라보기',name:'익명의 방문자'},{text:'작은 평안이 오래 머물기를',name:'익명의 방문자'}]; cardWall.querySelector('.card-wall-list').innerHTML = visible.map(card => `<article><span>✦</span><p>${card.text}</p><small>${card.name || '익명의 방문자'}</small></article>`).join(''); };
   const openCardWall = () => { renderCardWall(); cardWall.classList.add('show'); };
@@ -261,6 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
   style.textContent += '.wish-lanterns{position:absolute;inset:0;z-index:5;pointer-events:none}.wish-lanterns i{position:absolute;top:155px;left:calc(50% + (var(--i) - 4) * 30px);color:#ffd978;font-style:normal;font-size:22px;text-shadow:0 0 8px #ffb52e,0 0 20px #ffd978;animation:saiGlow 2.2s ease-in-out infinite}.wish-lanterns i:after{content:"";position:absolute;left:50%;top:-22px;width:1px;height:20px;background:#d9bd80}.wish-tree[data-wish-count="0"] .wish-lanterns{display:none}';
   style.textContent += '.wish-tree.collapsed:after{opacity:.72;background:radial-gradient(ellipse at 50% 20%,#f7e6b5 0 4%,transparent 5%),radial-gradient(ellipse at 28% 40%,#e7bd6288 0 13%,transparent 14%),radial-gradient(ellipse at 72% 40%,#e7bd6288 0 13%,transparent 14%),radial-gradient(ellipse at 42% 68%,#e7bd6277 0 15%,transparent 16%),radial-gradient(ellipse at 63% 72%,#e7bd6277 0 14%,transparent 15%);transform:translateX(-50%) rotate(-3deg)}.wish-tree.collapsed:before{background:linear-gradient(90deg,transparent,#e9b15c,#b9793e,#e9b15c,transparent);box-shadow:0 0 18px #e9b15c55}.wish-tree.collapsed .wish-toggle:after{font-weight:500}';
   style.textContent += '@media(max-width:700px){.wish-tree.collapsed .wish-toggle:after{top:218px;font-size:10px}}';
+  style.textContent += '.lounge-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);width:min(720px,calc(100vw - 32px));max-height:88vh;overflow:auto;z-index:76;display:none;padding:18px;border:1px solid #e7bd62aa;border-radius:24px;background:linear-gradient(145deg,#17243bf8,#0b1323f8);box-shadow:0 24px 80px #000c}.lounge-panel.show{display:block;animation:loungeIn .28s ease forwards}.lounge-panel-close{position:absolute;right:12px;top:10px;z-index:2;width:34px;height:34px;border:1px solid #e7bd62aa!important;border-radius:50%;background:#101a2ddd!important;color:#f4dfb5!important;font-size:24px!important;line-height:1}.lounge-panel-images{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.lounge-panel-images img{width:100%;height:220px;object-fit:cover;border-radius:16px;border:1px solid #e7bd6255;box-shadow:0 10px 28px #0006}.lounge-panel-images img:first-child{object-fit:contain;background:#0b1323}.lounge-panel-copy{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 4px 2px;color:#f4dfb5}.lounge-panel-copy b{font-size:20px}.lounge-panel-copy span{color:#bfc9d7;font-size:13px}@keyframes loungeIn{to{transform:translate(-50%,-50%) scale(1)}}.card-wall-hero{position:relative;overflow:hidden;margin:0 0 16px;padding:22px 18px 18px;border:1px solid #e7bd6299;border-radius:18px;background:radial-gradient(circle at 82% 20%,#e7bd6255 0 4%,transparent 5%),linear-gradient(135deg,#243553,#111a2b 65%);box-shadow:inset 0 0 30px #e7bd6217}.card-wall-hero:after{content:"✦   ✦   ✦";position:absolute;right:18px;bottom:14px;color:#f4dfb5aa;letter-spacing:8px}.card-wall-hero span{display:block;color:#e7bd62;font-size:17px}.card-wall-hero b{display:block;margin-top:6px;color:#f8e8bd;font-size:25px;font-weight:500}.card-wall-hero small{display:block;margin-top:6px;color:#bfc9d7;font-size:11px}.card-wall article{position:relative;box-shadow:0 8px 20px #0004}.card-wall article:nth-child(odd){transform:rotate(-.7deg)}.card-wall article:nth-child(even){transform:rotate(.7deg)}@media(max-width:700px){.lounge-panel-images{grid-template-columns:1fr}.lounge-panel-images img{height:auto;max-height:230px}.lounge-panel-copy{display:block}.lounge-panel-copy span{display:block;margin-top:7px}.card-wall-hero b{font-size:21px}}';
   document.head.appendChild(style);
   controls.querySelectorAll('.portal-btn').forEach((button) => {
     button.onclick = () => {
