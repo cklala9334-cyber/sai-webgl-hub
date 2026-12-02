@@ -1,6 +1,29 @@
 // Stable HTML controls for the two portals. These remain usable even when
 // the 3D canvas or the model-viewer overlaps the visual portal labels.
 document.addEventListener('DOMContentLoaded', () => {
+  const applySaiusBrand = (root = document) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach((textNode) => {
+      const updated = textNode.nodeValue.replaceAll('사이월드', '사이어스').replaceAll('SAI WORLD', 'SAI-US');
+      if (updated !== textNode.nodeValue) textNode.nodeValue = updated;
+    });
+    root.querySelectorAll?.('[aria-label], [alt], [title], input[placeholder]').forEach((element) => {
+      ['aria-label', 'alt', 'title', 'placeholder'].forEach((attribute) => {
+        if (!element.hasAttribute(attribute)) return;
+        const value = element.getAttribute(attribute);
+        const updated = value.replaceAll('사이월드', '사이어스').replaceAll('SAI WORLD', 'SAI-US');
+        if (updated !== value) element.setAttribute(attribute, updated);
+      });
+    });
+    const updatedTitle = document.title.replaceAll('사이월드', '사이어스').replaceAll('SAI WORLD', 'SAI-US');
+    if (updatedTitle !== document.title) document.title = updatedTitle;
+  };
+  const brandObserver = new MutationObserver(() => applySaiusBrand());
+  brandObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  applySaiusBrand();
   const controls = document.querySelector('#portalControls');
   const modal = document.querySelector('#modal');
   const enterButton = document.querySelector('#enter');
